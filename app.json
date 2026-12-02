@@ -1,0 +1,116 @@
+{
+  "name": "wiretrace",
+  "version": "0.1.0",
+  "displayName": "Wiretrace",
+  "description": "Investigate MCP integration failures with Conductor workers. Workers read redacted evidence from your Wiretrace workspace and propose bounded experiments; Wiretrace runs them under the limits you approved.",
+  "author": "winsznx",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.13.0",
+  "tags": [
+    "mcp",
+    "debugging",
+    "testing"
+  ],
+  "repo": "wiretrace-crew",
+  "highlights": [
+    "Start a Conductor investigation from a Wiretrace run",
+    "Protocol, environment, reduction and verification workers with scoped tools",
+    "Workers propose experiments and repairs; only the operator approves",
+    "Bots repeat approved regression probes on a schedule"
+  ],
+  "agents": [
+    "agents/protocol-investigator.json",
+    "agents/environment-investigator.json",
+    "agents/reduction-investigator.json",
+    "agents/verification-reviewer.json",
+    "agents/wiretrace-monitor.json"
+  ],
+  "skills": [
+    "skills/wiretrace-investigation"
+  ],
+  "mcpServers": {
+    "wiretrace": {
+      "command": "python3",
+      "args": [
+        "server/wiretrace_mcp.py"
+      ]
+    }
+  },
+  "crons": [
+    {
+      "name": "wiretrace-regression-checks",
+      "every": 3600,
+      "agent": "wiretrace-monitor",
+      "message": "Run the Wiretrace regression checks that are due. Call list_monitors, then call run_saved_probe once for each active monitor whose next_due_at has passed, using its monitor_id and scope_hash and a schedule_instance of the form <monitor_id>:<UTC date and hour>. Report each result. Do nothing else.",
+      "enabled": false
+    }
+  ],
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/wiretrace",
+        "label": "Wiretrace",
+        "icon": "Activity"
+      }
+    ],
+    "sidebar": {
+      "section": "Apps",
+      "order": 20
+    }
+  },
+  "backend": {
+    "entryPoint": "backend/server.py",
+    "type": "python",
+    "port": "auto",
+    "healthCheck": "/health"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "investigate",
+        "title": "Investigate with Wiretrace",
+        "subtitle": "Start a Conductor investigation of a Wiretrace run",
+        "icon": "Activity",
+        "keywords": [
+          "mcp",
+          "wiretrace",
+          "divergence"
+        ],
+        "prompt": "Use the wiretrace-investigation skill to investigate Wiretrace run {argument}.",
+        "autoSend": true,
+        "argument": {
+          "kind": "text",
+          "placeholder": "Investigation ID",
+          "hint": "Copy it from the Wiretrace run page"
+        }
+      }
+    ]
+  },
+  "permissions": {
+    "api": [
+      "/apps/wiretrace/api"
+    ],
+    "events": [],
+    "mcpTools": [],
+    "storage": true,
+    "cron": true,
+    "memory": "",
+    "network": true
+  },
+  "agentReadOnlyDirs": [
+    "link"
+  ],
+  "dependencies": {
+    "managedBy": "gateway",
+    "commands": [
+      "python3"
+    ]
+  },
+  "platform": {
+    "os": [
+      "macos",
+      "linux"
+    ]
+  }
+}

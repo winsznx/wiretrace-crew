@@ -1,0 +1,15 @@
+{
+  "name": "wiretrace-crew-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/App.tsx --bundle --format=esm --target=es2022 --jsx=automatic --minify --outfile=dist/index.mjs --external:react --external:react-dom --external:react/jsx-runtime --external:lucide-react --external:@kirocrew/app-sdk --external:@kirocrew/app-sdk/ui",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "esbuild": "~0.27.7",
+    "typescript": "~6.0.3"
+  }
+}

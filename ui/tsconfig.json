@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": { "@kirocrew/app-sdk": ["./src/app-sdk.d.ts"], "@kirocrew/app-sdk/ui": ["./src/app-sdk-ui.d.ts"] }
+  },
+  "include": ["src"]
+}

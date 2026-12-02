@@ -1,0 +1,10 @@
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from "react";
+export function Card(props: ComponentPropsWithoutRef<"div">): JSX.Element;
+export function CardTitle(props: ComponentPropsWithoutRef<"h3">): JSX.Element;
+export function Btn(props: ComponentPropsWithoutRef<"button"> & { danger?: boolean; primary?: boolean }): JSX.Element;
+export function Input(props: ComponentPropsWithoutRef<"input">): JSX.Element;
+export function Badge(props: { variant: "ok" | "err" | "warn" | "aim" | "muted"; children: ReactNode; className?: string }): JSX.Element;
+export function EmptyState(props: { icon?: ReactNode; title: string; subtitle?: string; action?: ReactNode }): JSX.Element;
+export function PageHeader(props: { title: ReactNode; subtitle?: ReactNode; actions?: ReactNode }): JSX.Element;
+export function ContentSkeleton(props: Record<string, unknown>): JSX.Element;
+export function ErrorNotice(props: { title?: string; message: string }): JSX.Element;
