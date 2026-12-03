@@ -1,0 +1,8 @@
+Wiretrace for Kiro Crew
+Copyright (c) 2026 Wiretrace contributors. Licensed under the MIT License.
+
+Written during the Kiroween 2026 submission period.
+
+Runtime dependencies (installed by the Crew gateway from requirements.txt): MCP Python SDK (MIT), httpx (BSD-3-Clause).
+React, lucide-react and @kirocrew/app-sdk are provided by the Kiro Crew host at runtime and are not bundled.
+Kiro and Kiro Crew are products of Amazon Web Services.
