@@ -25,7 +25,7 @@ The gateway installs the Python dependencies from `requirements.txt` (`mcp==2.3.
 ## Use it
 
 - **Investigate.** Pick a run with a stable target failure and select **Investigate in Conductor**, or use the Command Bar entry **Investigate with Wiretrace**. The conductor follows the `wiretrace-investigation` skill: it links the session, delegates to the workers, polls experiment results, replans once and reports. Approve experiments on the Wiretrace run page first.
-- **Monitor.** For a saved Wiretrace monitor, select **Set up a Bot schedule**. The Bot calls `run_saved_probe` with the monitor's scope hash. Checks run only while the Crew gateway runs.
+- **Monitor.** For a saved Wiretrace monitor, select **Set up a Bot schedule**. The Bot calls `run_saved_probe` with the monitor's scope hash while the Crew gateway runs. To let the included hourly job run unattended, approve its tools with `kirocrew cron update <job id> --approval-mode auto`, then resume it. Its agent can only use this app's tools.
 
 ## What is in this repository
 
