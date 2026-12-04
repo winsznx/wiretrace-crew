@@ -10,12 +10,11 @@ You can expect an acknowledgement within 3 days.
 
 ## Scope
 
-This app reads evidence from a paired Wiretrace workspace. Issues that matter most:
+This app reads evidence from a paired Wiretrace workspace and lets agents propose experiments and repairs. Issues that matter most:
 
-- execution outside an approved scope, or a way to bypass approval binding
-- secret values reaching the database, logs, exports, agent prompts or the browser
-- tenant isolation between workspaces on the hosted app
-- the hosted worker executing anything not derived from the curated catalog
-- path traversal, symlink escape or unsafe writes in repair apply and rollback
+- an agent or tool approving, applying or executing something through this app
+- the pairing credential reaching an agent prompt, a log or the browser
+- a request reaching the backend without a valid, unreplayed gateway signature
+- a tool reading evidence outside the paired workspace
 
-See docs/security.md for the boundaries Wiretrace enforces and docs/limitations.md for known limits.
+Wiretrace's own boundaries are described in its [security guide](https://github.com/winsznx/wiretrace/blob/main/docs/security.md).

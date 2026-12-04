@@ -34,7 +34,7 @@ app.json                    manifest
 server/wiretrace_mcp.py     MCP tools (official MCP Python SDK)
 server/wiretrace_link.py    pairing state and the Wiretrace API client
 backend/server.py           loopback backend; verifies the gateway's v2 proxy signature
-agents/                     four investigation workers and the monitor agent, limited to @wiretrace
+agents/                     four investigation workers and the monitor agent, limited to @wiretrace:wiretrace
 skills/                     the conductor's investigation skill
 ui/                         the app page (React, built with esbuild, host modules external)
 ```
